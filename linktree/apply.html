@@ -129,6 +129,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt)}
 [hidden]{display:none!important}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .two .f{min-width:0}
+.hint{font-weight:400;font-size:12px;color:var(--muted)}
+.hint.err{color:#B42318;font-weight:600}
 .tip{background:var(--white);border-radius:12px;padding:10px 12px}
 select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
 .done a.solid{display:block}
@@ -343,6 +345,17 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   function when(s){var d=DAYS[s.d];return d[0]+', Nov '+d[1]+' at '+TIMES[s.t]}
   function enable(btn,on){btn.disabled=!on;btn.style.opacity=on?1:.5}
 
+
+  var BASES={Instagram:'https://www.instagram.com/',TikTok:'https://www.tiktok.com/@',YouTube:'https://www.youtube.com/@',Facebook:'https://www.facebook.com/'};
+  function profileUrl(raw,platform){
+    var v=(raw||'').trim().replace(/\s+/g,'');
+    if(!v)return '';
+    if(/^https?:\/\//i.test(v))return v;
+    if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v))return 'https://'+v;
+    var h=v.replace(/^@/,'');
+    if(BASES[platform]&&/^[\w.\-]+$/.test(h))return BASES[platform]+h;
+    return '';
+  }
   // --- apply flow
   var app={};
   var INVEST=['Under $100','$100 to $500','$500 to $1,000','$1,000 to $2,000','$2,000 to $3,000','$3,000 to $5,000','$5,000+'];
@@ -359,9 +372,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
       '<label class="f" for="aEmail">Email<input id="aEmail" type="email" required autocomplete="email"></label>'+
       sel('aPlat','Main platform',['Instagram','TikTok','Facebook','YouTube','Other'])+
       '<label class="f" for="aPlatOther" id="aPlatOtherWrap" hidden>Which platform?<input id="aPlatOther" placeholder="e.g. LinkedIn, X, Twitch"></label>'+
-      '<label class="f" for="aHandle">Main account (link or @handle)<input id="aHandle" required></label>'+nav(null)+'</form>';
+      '<label class="f" for="aHandle">Link to your main account<input id="aHandle" type="text" inputmode="url" autocomplete="url" autocapitalize="off" required placeholder="instagram.com/yourname"><span class="hint" id="aHandleHint">Paste the full link to your profile so I can check out your content.</span></label>'+nav(null)+'</form>';
       $('#aPlat').addEventListener('change',function(){var o=this.selectedOptions[0].text==='Other';$('#aPlatOtherWrap').hidden=!o;$('#aPlatOther').required=o});
-      wire('a0',function(){app.first=$('#aFirst').value.trim();app.last=$('#aLast').value.trim();app.full=app.first+' '+app.last;app.name=app.first;app.email=$('#aEmail').value;var pl=$('#aPlat').selectedOptions[0].text;app.platform=pl==='Other'?('Other: '+$('#aPlatOther').value):pl;app.handle=$('#aHandle').value;logApp(1,{status:'Started'});applyStep(1)});
+      wire('a0',function(){app.first=$('#aFirst').value.trim();app.last=$('#aLast').value.trim();app.full=app.first+' '+app.last;app.name=app.first;app.email=$('#aEmail').value;var pl=$('#aPlat').selectedOptions[0].text;app.platform=pl==='Other'?('Other: '+$('#aPlatOther').value):pl;var url=profileUrl($('#aHandle').value,pl);if(!url){var hi=$('#aHandleHint');hi.textContent='Please paste the full link to your profile, like instagram.com/yourname.';hi.classList.add('err');$('#aHandle').focus();return;}app.handle=url;logApp(1,{status:'Started'});applyStep(1)});
     } else if(n===1){
       b.innerHTML='<form id="a1"><span class="eyebrow">Step 2 of 4 / Where you are</span><h2>Tell me about you.</h2>'+
       sel('aRole','Which best describes you?',['Creator or personal brand','Business owner','Agency or freelancer','Marketing or content team','Other'])+
