@@ -13,7 +13,7 @@
 
 // field key sent by the page -> column header in the sheet
 var FIELDS = {
-  first: 'First name', last: 'Last name', email: 'Email', country: 'Country',
+  first: 'First name', last: 'Last name', email: 'Email', phone: 'Phone', country: 'Country',
   platform: 'Platform', handle: 'Profile link', budget: 'Monthly budget', timeline: 'Start timeline',
   revenue: 'Monthly revenue', funds: 'Funds set aside (if under $10K)', invested: 'Invested in coaching before',
   decider: 'Decision maker', role: 'Role', audience: 'Audience', goal: 'Goal', blocker: 'Biggest blocker'
