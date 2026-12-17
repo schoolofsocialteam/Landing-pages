@@ -403,7 +403,6 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
     if(app.inv<4)r.push('Budget under $2K');
     if(app.time===3)r.push('Just exploring');
     if(BLOCKED.indexOf(app.cc)>=0)r.push('Country');
-    if(app.invested===2)r.push('Never invested in coaching');
     if(app.rev<4&&app.funds!==0)r.push('Revenue under $10K and no funds set aside');
     return r;
   }
