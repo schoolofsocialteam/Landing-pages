@@ -355,18 +355,15 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 
 
   var BASES={Instagram:'https://www.instagram.com/',TikTok:'https://www.tiktok.com/@',YouTube:'https://www.youtube.com/@',Facebook:'https://www.facebook.com/'};
-  function profileUrl(raw,platform){
+  function profileUrl(raw){
     var v=(raw||'').trim().replace(/\s+/g,'');
-    if(!v)return '';
-    if(/^https?:\/\//i.test(v))return v;
-    if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v))return 'https://'+v;
-    var h=v.replace(/^@/,'');
-    if(BASES[platform]&&/^[\w.\-]+$/.test(h))return BASES[platform]+h;
-    return '';
+    if(!/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}\/\S+/i.test(v))return '';
+    return /^https?:\/\//i.test(v)?v:'https://'+v;
   }
+
   // --- apply flow
   var app={};
-  var INVEST=['Under $100','$100 to $500','$500 to $1,000','$1,000 to $2,000','$2,000 to $3,000','$3,000 to $5,000','$5,000+'];
+  var INVEST=['Under $1,000','$1,000 to $2,000','$2,000 to $3,000','$3,000 to $5,000','$5,000 to $8,000','$8,000 to $10,000','$10,000 to $15,000','$15,000+'];
   var TIMELINE=['Ready now','Within 30 days','1 to 3 months','Just exploring'];
   var REVENUE=['Not making money yet','Under $2K','$2K to $5K','$5K to $10K','$10K to $25K','$25K to $50K','$50K to $100K','$100K+'];
   var FUNDS=['Yes, I have it set aside','Some, but not all of it','No'];
@@ -378,9 +375,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   var ALL='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI CV KH CM CA CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT PR QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA KR SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TR TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
   var CN_=(function(){try{var d=new Intl.DisplayNames(['en'],{type:'region'});return function(c){return d.of(c)}}catch(e){return function(c){return c}}})();
   function countrySel(){
-    var rest=ALL.filter(function(c){return TOP.indexOf(c)<0}).sort(function(a,b){return CN_(a).localeCompare(CN_(b))});
+    var all=ALL.slice().sort(function(a,b){return CN_(a).localeCompare(CN_(b))});
     var o=function(c){return '<option value="'+c+'">'+CN_(c)+'</option>'};
-    return '<label class="f" for="aCountry">Country you live in<select id="aCountry" required><option value="" disabled selected>Choose one</option>'+TOP.map(o).join('')+'<option disabled>──────────</option>'+rest.map(o).join('')+'</select></label>';
+    return '<label class="f" for="aCountry">Country you live in<select id="aCountry" required><option value="" disabled selected>Choose one</option>'+all.map(o).join('')+'</select></label>';
   }
   function steps(n){$$('#applySteps i').forEach(function(i,k){i.classList.toggle('on',k<=n)});$('#applySteps').hidden=n>3}
   function nav(back){return '<div style="display:flex;gap:8px">'+(back!=null?'<button class="ghost" type="button" data-back="'+back+'">Back</button>':'')+'<button class="solid" type="submit" style="flex:1">'+(back===2?'Submit application':'Next')+'</button></div>'}
@@ -389,7 +386,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
   // Who gets a discovery call
   function qualify(){
     var r=[];
-    if(app.inv<4)r.push('Budget under $2K');
+    if(app.inv<2)r.push('Budget under $2K');
     if(app.time===3)r.push('Just exploring');
     if(BLOCKED.indexOf(app.cc)>=0)r.push('Country');
     if(app.rev<4&&app.funds!==0)r.push('Revenue under $10K and no funds set aside');
@@ -405,9 +402,9 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
       countrySel()+
       sel('aPlat','Main platform',['Instagram','TikTok','Facebook','YouTube','Other'])+
       '<label class="f" for="aPlatOther" id="aPlatOtherWrap" hidden>Which platform?<input id="aPlatOther" placeholder="e.g. LinkedIn, X, Twitch"></label>'+
-      '<label class="f" for="aHandle">Link to your main account<input id="aHandle" type="text" inputmode="url" autocomplete="url" autocapitalize="off" required placeholder="instagram.com/yourname"><span class="hint" id="aHandleHint">Paste the full link to your profile so I can check out your content.</span></label>'+nav(null)+'</form>';
+      '<label class="f" for="aHandle">Link to your main account<input id="aHandle" type="text" inputmode="url" autocomplete="url" autocapitalize="off" required placeholder="instagram.com/yourname"><span class="hint" id="aHandleHint">Paste the full link to your profile.</span></label>'+nav(null)+'</form>';
       $('#aPlat').addEventListener('change',function(){var o=this.selectedOptions[0].text==='Other';$('#aPlatOtherWrap').hidden=!o;$('#aPlatOther').required=o});
-      wire('a0',function(){app.first=$('#aFirst').value.trim();app.last=$('#aLast').value.trim();app.full=app.first+' '+app.last;app.name=app.first;app.email=$('#aEmail').value;app.cc=$('#aCountry').value;app.country=CN_(app.cc);var pl=$('#aPlat').selectedOptions[0].text;app.platform=pl==='Other'?('Other: '+$('#aPlatOther').value):pl;var url=profileUrl($('#aHandle').value,pl);if(!url){var hi=$('#aHandleHint');hi.textContent='Please paste the full link to your profile, like instagram.com/yourname.';hi.classList.add('err');$('#aHandle').focus();return;}app.handle=url;logApp(1,{status:'Started'});applyStep(1)});
+      wire('a0',function(){app.first=$('#aFirst').value.trim();app.last=$('#aLast').value.trim();app.full=app.first+' '+app.last;app.name=app.first;app.email=$('#aEmail').value;app.cc=$('#aCountry').value;app.country=CN_(app.cc);var pl=$('#aPlat').selectedOptions[0].text;app.platform=pl==='Other'?('Other: '+$('#aPlatOther').value):pl;var url=profileUrl($('#aHandle').value);if(!url){var hi=$('#aHandleHint');hi.textContent='We need the link to be able to check your profile. It should look like instagram.com/yourname.';hi.classList.add('err');$('#aHandle').focus();return;}app.handle=url;logApp(1,{status:'Started'});applyStep(1)});
     } else if(n===1){
       b.innerHTML='<form id="a1"><span class="eyebrow">Step 2 of 4 / Where you are</span><h2>Tell me about you.</h2>'+
       sel('aRole','Which best describes you?',['Creator or personal brand','Business owner','Agency or freelancer','Marketing or content team','Other'])+
