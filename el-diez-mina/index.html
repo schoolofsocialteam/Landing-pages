@@ -12,14 +12,14 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#fbf8f1">
+<meta name="theme-color" content="#d42a27">
 <!-- <link rel="canonical" href="https://[dominio del cliente]/"> -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Inter:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -28,14 +28,14 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #fbf8f1; --p-surface: #f6ecd2; --p-ink: #141414; --p-muted: #696865;
-  --p-accent: #c8202a; --p-accent-ink: #fbf8f1; --p-action: #c8202a; --p-action-ink: #fbf8f1;
-  --p-inv-bg: #141414; --p-inv-surface: #212120; --p-inv-ink: #fbf8f1; --p-inv-muted: #9a9894;
-  --p-inv-accent: #c8202a; --p-inv-accent-ink: #fbf8f1; --p-inv-action: #c8202a; --p-inv-action-ink: #fbf8f1;
-  --font-display: "Work Sans", system-ui, sans-serif;
-  --font-text: "Work Sans", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.025em;
+  --p-bg: #ffffff; --p-surface: #f4f4f5; --p-ink: #0b0b0c; --p-muted: #63636a;
+  --p-accent: #d42a27; --p-accent-ink: #ffffff; --p-action: #d42a27; --p-action-ink: #ffffff;
+  --p-inv-bg: #0d0d0f; --p-inv-surface: #18181b; --p-inv-ink: #fafafa; --p-inv-muted: #a1a1aa;
+  --p-inv-accent: #d42a27; --p-inv-accent-ink: #ffffff; --p-inv-action: #d42a27; --p-inv-action-ink: #ffffff;
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -62,46 +62,69 @@
   #visit .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
   @media (max-width: 639px) { #visit .visit__cols { grid-template-columns: 1fr; } }
   @media (max-width: 639px) { .groups { grid-template-columns: 1fr; } }
-  .logo-img { width: 52px; height: auto; margin-right: 8px; }
+  .logo-img { height: 40px; width: auto; border-radius: 8px; margin-right: 10px; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
 
-  :root { --b-red: #d42a27; --b-yellow: #f5c32c; --b-orange: #ef9a2c; --b-green: #1f7a3e; --b-blue: #2f6fd6; }
-  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; background: var(--c); margin-right: 8px; vertical-align: 0.05em; }
-  /* hero: the shop's own logo on its wall colours */
-  .hero.brand-hero { background: var(--b-yellow); display: flex !important; flex-direction: column; justify-content: space-between; padding: 72px 0 0 !important; overflow: hidden; height: 100svh; min-height: 640px; }
-  .hero.brand-hero > .wrap.brand-hero__grid { flex: 1 1 auto; min-height: 0; display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 24px 48px; padding-block: 24px; }
-  .brand-hero h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; color: #141414; margin: 16px 0 16px; }
-  .brand-hero .hero__lead { color: #2a2418; font-size: 18px; max-width: 30em; margin-bottom: 28px; }
-  .pill { display: inline-flex; align-items: center; background: #fff; color: #141414; border-radius: 99px; padding: 8px 16px; font-weight: 500; font-size: 15px; margin: 0; }
-  .brand-hero .btn--secondary { background: #fff; color: #141414; border: 1px solid #141414; padding: 0 20px; min-height: 48px; display: inline-flex; align-items: center; text-decoration: none; }
+  :root { --b-red: #d42a27; --b-yellow: #f7c51e; --b-green: #187a3c; --b-blue: #2563c9; --r: 22px; }
+  /* blue band: the paint lines */
+  #pinturas.ground-surface { background: var(--b-blue); --ink: #fff; --muted: rgb(255 255 255 / .82); --line: rgb(255 255 255 / .25); color: #fff; }
+  #pinturas h2, #pinturas .t-label, #pinturas .rows__name, #pinturas .rows__value, #pinturas .link { color: #fff; }
+  #pinturas .rows li { border-color: rgb(255 255 255 / .25) !important; }
+  #pinturas .dot { background: #fff !important; }
+  /* yellow band: colour matching */
+  #color { background: var(--b-yellow); --muted: #3a3320; }
+  #color .mo-wh__text strong { color: var(--b-red); }
+  #color .swatches li { color: #141414; }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.035em; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 99px; background: var(--c); margin-right: 8px; vertical-align: 0.1em; }
+  /* hero: dark, the logo on a white card */
+  .hero.brand-hero { background: var(--b-red); color: #fff; display: flex !important; flex-direction: column; justify-content: space-between; padding: 72px 0 0 !important; overflow: hidden; height: 100svh; min-height: 640px; }
+  .hero.brand-hero > .wrap.brand-hero__grid { flex: 1 1 auto; min-height: 0; display: grid !important; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 32px 64px; padding-block: 24px; }
+  .brand-hero h1 { font-size: clamp(40px, 5.4vw, 80px); line-height: 1; color: #fff; margin: 20px 0; font-weight: 800; letter-spacing: -0.045em; }
+  .brand-hero .hero__lead { color: #fff; opacity: .92; font-size: 18px; line-height: 1.55; max-width: 30em; margin-bottom: 32px; }
+  .pill { display: inline-flex; align-items: center; background: #fff; color: #141414; border: 0; border-radius: 99px; padding: 7px 14px; font-weight: 500; font-size: 14px; margin: 0; }
+  .brand-hero .btn { border-radius: 99px; }
+  .brand-hero .btn--primary { background: #fff !important; color: var(--b-red) !important; }
+  .brand-hero .btn--primary .m-arrow { stroke: var(--b-red); }
+  .brand-hero .btn--secondary { background: transparent; color: #fff; border: 1.5px solid rgb(255 255 255 / .7); padding: 0 22px; min-height: 48px; display: inline-flex; align-items: center; text-decoration: none; }
+  .brand-hero .btn--secondary:hover { border-color: #fff; }
   .brand-hero__logo { position: relative; display: grid; place-items: center; min-height: 0; height: 100%; }
-  .brand-hero__logo .oval { position: absolute; inset: 6% 2%; background: var(--b-orange); border-radius: 50%; transform: rotate(-8deg); animation: oval-in .9s cubic-bezier(.2,.8,.2,1) both; }
-  .brand-hero__logo img { position: relative; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - 72px - 64px - 110px); object-fit: contain; border-radius: 40% / 46%; box-shadow: 0 0 0 10px #fff; animation: logo-in 1s cubic-bezier(.3,1.5,.5,1) .15s both, float 5s ease-in-out 1.2s infinite; }
-  @keyframes logo-in { from { opacity: 0; transform: scale(.7) rotate(-6deg); } to { opacity: 1; transform: none; } }
-  @keyframes oval-in { from { opacity: 0; transform: scale(.4) rotate(-30deg); } }
-  @keyframes float { 50% { transform: translateY(-10px); } }
-  .marquee { position: relative; flex: none; background: var(--b-red); color: #fff; overflow: hidden; }
-  .marquee__track { display: flex; align-items: center; gap: 28px; width: max-content; padding: 18px 0; font-size: 20px; font-weight: 500; white-space: nowrap; animation: slide 32s linear infinite; }
-  .marquee__track i { width: 14px; height: 14px; border-radius: 99px; background: var(--c); flex: none; }
+  .brand-hero__logo .oval { position: absolute; width: 86%; aspect-ratio: 1; border-radius: 50%; background: var(--b-yellow); animation: pop .8s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } }
+  .brand-hero__logo img { position: relative; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - 72px - 56px - 120px); object-fit: contain; border-radius: var(--r); background: #fff; padding: 14px; box-shadow: 0 24px 60px rgb(0 0 0 / .25); animation: logo-in .9s cubic-bezier(.2,.9,.2,1) .1s both, float 6s ease-in-out 1.1s infinite; }
+  @keyframes logo-in { from { opacity: 0; transform: translateY(30px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .marquee { position: relative; flex: none; background: var(--b-yellow); color: #141414; overflow: hidden; }
+    .marquee__track { display: flex; align-items: center; gap: 28px; width: max-content; padding: 18px 0; font-size: 17px; font-weight: 700; font-family: var(--font-display); letter-spacing: -0.01em; white-space: nowrap; animation: slide 40s linear infinite; }
+  .marquee__track i { width: 9px; height: 9px; border-radius: 99px; background: var(--c); flex: none; }
   .marquee:hover .marquee__track, .marquee.is-paused .marquee__track { animation-play-state: paused; }
   @keyframes slide { to { transform: translateX(-50%); } }
-  .marquee__pause { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 99px; border: 0; background: #fff; color: var(--b-red); font-weight: 700; cursor: pointer; }
+  .marquee__pause:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+  .marquee__pause { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 99px; border: 0; background: #141414; color: #fff; font-size: 12px; cursor: pointer; }
+  /* cards and frames */
+  .visit--card { background: var(--p-surface) !important; border-radius: var(--r) !important; padding: 40px !important; }
+  @media (max-width: 639px) { .visit--card { padding: 24px !important; } }
+  .pl-photo img, .ts a, .wall { border-radius: var(--r); overflow: hidden; }
+  .wall { gap: 12px; } .wall a { border-radius: 16px; }
+    .btn { border-radius: 99px !important; }
   /* colour chips */
-  .swatches { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; }
-  .swatches li { font-size: 15px; color: var(--muted); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-  .swatches li::before { content: ""; display: block; aspect-ratio: 3 / 4; background: var(--c); border-radius: 10px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
-  .swatches li:hover { transform: translateY(-8px); }
-  /* close: the red band with the logo */
-  .close-band { background: var(--b-red); color: #fff; border-radius: 20px; padding: 48px; }
-  .close-band h2, .close-band .t-lead { color: #fff; }
-  .close-band .btn--primary { background: #fff; color: var(--b-red); }
+  .swatches { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px; }
+  .swatches li { font-size: 14px; color: var(--muted); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .swatches li::before { content: ""; display: block; aspect-ratio: 1; background: var(--c); border-radius: 16px; margin-bottom: 10px; box-shadow: 0 0 0 3px #fff; }
+  .swatches li:hover { transform: translateY(-6px); }
+  /* close: dark card with the logo */
+  .close-band { background: var(--b-green); color: #fff; border-radius: 28px; padding: 56px; position: relative; overflow: hidden; }
+    .close-band h2 { color: #fff; } .close-band .t-lead { color: #fff; opacity: .9; }
+  .close-band .btn--primary { background: #fff !important; color: var(--b-green) !important; }
   .close__logo { margin-top: auto; display: flex; justify-content: flex-end; }
-  .close__logo img { width: min(380px, 60%); height: auto; border-radius: 40% / 46%; box-shadow: 0 0 0 8px #fff; animation: float 5s ease-in-out infinite; }
+  .close__logo img { width: min(300px, 55%); height: auto; border-radius: 18px; background: #fff; padding: 10px; }
   /* sections rise in once */
-  .rise { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
-  .rise.in { opacity: 1; transform: none; }
-  @media (max-width: 1023px) { .hero.brand-hero > .wrap.brand-hero__grid { grid-template-columns: 1fr; align-content: center; } .brand-hero__logo { order: -1; height: auto; } .brand-hero__logo img { max-height: 34svh; } .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  @media (max-width: 639px) { .close-band { padding: 28px; } .marquee__track { font-size: 17px; } }
-  @media (prefers-reduced-motion: reduce) { .brand-hero__logo img, .brand-hero__logo .oval, .marquee__track, .close__logo img { animation: none; } .rise { opacity: 1; transform: none; transition: none; } }
+  html.can-rise .rise { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  html.can-rise .rise.in { opacity: 1; transform: none; }
+  @media (max-width: 1023px) { .hero.brand-hero { height: auto; min-height: 100svh; } .hero.brand-hero > .wrap.brand-hero__grid { grid-template-columns: 1fr; align-content: center; } .brand-hero__logo { order: -1; height: auto; } .brand-hero__logo img { max-height: 32svh; } .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .close-band { padding: 28px; } .logo-img { height: 34px; } .brand-hero h1 { font-size: 40px; } }
+  @media (max-width: 1023px) { main > section.section:not(.hero) { min-height: 0 !important; height: auto !important; padding-block: 72px !important; } footer.closing { min-height: 0 !important; height: auto !important; } }
+  @media (prefers-reduced-motion: reduce) { .brand-hero__logo img, .brand-hero__logo .oval, .marquee__track { animation: none; } html.can-rise .rise { opacity: 1; transform: none; transition: none; } }
 
 </style>
 </head>
@@ -114,7 +137,7 @@
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Ir al contenido</a>
-    <a class="nav__logo" href="#top"><img class="logo-img" src="assets/img/logo-10mina.webp" width="300" height="308" alt="" data-source="client" data-subject="logo">El 10 Mina</a>
+    <a class="nav__logo" href="#top"><img class="logo-img" src="assets/img/logo-10mina-big.webp" width="725" height="637" alt="" data-source="client" data-subject="logo">El 10 Mina</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#pinturas">Pinturas</a></div>
       <div class="nav__item"><a class="nav__link" href="#color">Igualación de color</a></div>
@@ -134,7 +157,7 @@
   <section class="hero brand-hero" data-enter aria-labelledby="hero-h">
     <div class="wrap brand-hero__grid">
       <div class="brand-hero__text">
-        <p class="pill"><span class="dot" style="--c: var(--b-red)"></span>Tienda Pinturas Berel</p>
+        <p class="pill"><span class="dot" style="--c: var(--b-red)"></span>Tienda Pinturas Berel · Ciudad Victoria</p>
         <h1 id="hero-h">Pinturas en el Centro de Ciudad Victoria</h1>
         <p class="hero__lead">Pinturas Berel en Calle 10 y Mina. Igualamos tu color y cotizamos por WhatsApp.</p>
         <div class="btn-row">
@@ -144,7 +167,7 @@
       </div>
       <div class="brand-hero__logo">
         <span class="oval" aria-hidden="true"></span>
-        <img src="assets/img/logo-10mina-big.webp" width="810" height="637" alt="Logo de El 10 Mina: el conejo pintor recargado en el 10, con la palabra Mina en verde" fetchpriority="high" decoding="async" data-source="client" data-subject="logo">
+        <img src="assets/img/logo-10mina-big.webp" width="725" height="637" alt="Logo de El 10 Mina: el conejo pintor recargado en el 10, con la palabra Mina en verde" fetchpriority="high" decoding="async" data-source="client" data-subject="logo">
       </div>
     </div>
     <div class="marquee">
@@ -250,7 +273,7 @@
         <div><h2 id="close-h">Cotiza tu pintura por WhatsApp</h2><p class="t-lead">Dinos el color, la medida y para qué superficie.</p></div>
                 <a class="btn btn--primary" href="https://wa.me/528343164722?text=Hola%2C%20quiero%20cotizar%20pintura">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <div class="close__logo"><img src="assets/img/logo-10mina-big.webp" width="810" height="637" alt="" loading="lazy" data-source="client" data-subject="logo"></div>
+      <div class="close__logo"><img src="assets/img/logo-10mina-big.webp" width="725" height="637" alt="" loading="lazy" data-source="client" data-subject="logo"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -284,8 +307,11 @@
   if(b)b.addEventListener('click',()=>{const p=m.classList.toggle('is-paused');b.setAttribute('aria-pressed',p);b.textContent=p?'▶':'II';b.setAttribute('aria-label',p?'Reanudar animación':'Pausar animación')});
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
     const els=document.querySelectorAll('main > section:not(.hero) .section-head, main > section:not(.hero) .section-head--split, .groups > div, .ts > a, .wall > a, .visit, #visit .pl-photo, .swatches li');
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
-    els.forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+    let fired=false;
+    const io=new IntersectionObserver(es=>{fired=true;es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
+    els.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight)return;el.classList.add('rise');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+    document.documentElement.classList.add('can-rise');
+    setTimeout(()=>{if(!fired)els.forEach(el=>el.classList.add('in'))},1500);
   }
 }
 </script>
