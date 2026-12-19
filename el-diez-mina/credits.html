@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pinturas El Diez Mina: photograph credits</title>
-<meta name="description" content="The photographers, licences and source pages of the photographs on the Pinturas El Diez Mina website.">
+<title>Pinturas El 10 Mina: photograph credits</title>
+<meta name="description" content="The photographers, licences and source pages of the photographs on the Pinturas El 10 Mina website.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pinturas El Diez Mina: tienda de pinturas en Ciudad Victoria">
+<meta property="og:title" content="Pinturas El 10 Mina: tienda de pinturas en Ciudad Victoria">
 <meta property="og:description" content="Igualamos cualquier color. Cotiza tu pintura por WhatsApp.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f8f8f8">
+<meta name="theme-color" content="#fbf8f1">
 <!-- <link rel="canonical" href="https://[dominio del cliente]/"> -->
 <meta name="site-kind" content="other">
 <meta name="page-type" content="place">
@@ -27,10 +27,10 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #f8f8f8; --p-surface: #eeeeee; --p-ink: #0a0a0a; --p-muted: #6a6a6a;
-  --p-accent: #1f6b3a; --p-accent-ink: #ffffff; --p-action: #1f6b3a; --p-action-ink: #ffffff;
-  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f8f8f8; --p-inv-muted: #939393;
-  --p-inv-accent: #1f6b3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f6b3a; --p-inv-action-ink: #ffffff;
+  --p-bg: #fbf8f1; --p-surface: #f6ecd2; --p-ink: #141414; --p-muted: #696865;
+  --p-accent: #c8202a; --p-accent-ink: #fbf8f1; --p-action: #c8202a; --p-action-ink: #fbf8f1;
+  --p-inv-bg: #141414; --p-inv-surface: #212120; --p-inv-ink: #fbf8f1; --p-inv-muted: #9a9894;
+  --p-inv-accent: #c8202a; --p-inv-accent-ink: #fbf8f1; --p-inv-action: #c8202a; --p-inv-action-ink: #fbf8f1;
   --font-display: "Work Sans", system-ui, sans-serif;
   --font-text: "Work Sans", system-ui, sans-serif;
   --display-weight: 400;
@@ -53,9 +53,15 @@
   /* the place: a wall of four, 2px apart, line to line */
   .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
   .wall a { display: block; overflow: hidden; }
-  .wall img { aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; display: block; }
+  .wall img { aspect-ratio: 2 / 3; width: 100%; height: auto; object-fit: cover; display: block; }
   @media (max-width: 1023px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wall img { aspect-ratio: 4 / 3; } }
-  @media (max-width: 639px) { .ts { grid-template-columns: 1fr 1fr; } .wall img { aspect-ratio: 1; } }
+  @media (max-width: 639px) { .ts { grid-template-columns: 1fr 1fr; } .wall img { aspect-ratio: 3 / 4; } }
+  .groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .groups .t-label { margin-bottom: 12px; }
+  #visit .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  @media (max-width: 639px) { #visit .visit__cols { grid-template-columns: 1fr; } }
+  @media (max-width: 639px) { .groups { grid-template-columns: 1fr; } }
+  .logo-img { width: 36px; height: auto; margin-right: 8px; }
   .close__word { font-size: min(12vw, 170px); }
 </style>
 </head>
@@ -63,13 +69,12 @@
 <!-- type: place (tienda de pinturas)
      deal: hero place, nav nav-split, close close-word (type moment: name), footer footer-visit, rhythm surface-pairs,
      buttons block, mark arc, the offer tall-small, the place wall, rooms not used
-     palette mint-pink-accounts: an off-white ground like a fresh primed wall, and a deep green accent that reads
-     as a paint chip, not as a brand of the shop; type work-sans
+     palette: the client's own shopfront (start.mjs brand): the red of its sign, the cream and yellow of its painted wall; type work-sans
      moments: word-highlight in #color (the colour-matching promise, the shop's own line) -->
 <header class="nav nav--split">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Ir al contenido</a>
-    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>El Diez Mina</a>
+    <a class="nav__logo" href="#top"><img class="logo-img" src="assets/img/logo-10mina.webp" width="300" height="308" alt="" data-source="client" data-subject="logo">El 10 Mina</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#pinturas">Pinturas</a></div>
       <div class="nav__item"><a class="nav__link" href="#color">Igualación de color</a></div>
@@ -86,7 +91,7 @@
 </header>
 
 <main id="top">
-  <p><a class="link" href="index.html">Pinturas El Diez Mina</a></p>
+  <p><a class="link" href="index.html">Pinturas El 10 Mina</a></p>
   <section class="credits-list" id="credits" aria-labelledby="credits-h">
     <h1 id="credits-h">Photograph credits</h1>
     <ul>
@@ -95,7 +100,6 @@
       <li><a href="https://commons.wikimedia.org/wiki/File:Paint-roller_(23956075297).jpg">r. nial bradshaw</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Worker_applying_paint_with_a_roller_tool_in_a_workshop_during_a_workday.jpg">Shixart1985</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Paint_mix_(6627548177).jpg">EvelynGiggles</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li>
-      <li><a href="https://commons.wikimedia.org/wiki/File:Jar_of_Paint_Brushes_(Unsplash).jpg">Joshua Niedermayer allesistdesign</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Surface_wall_paint_yellow.jpg">Titus Tscharntke</a>, <a href="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</a></li>
       <li><a href="https://commons.wikimedia.org/wiki/File:Surfaces_exterior_wall_of_a_restaurant_painted_orange_closeup_view.JPG">Tomwsulcer</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li>
     </ul>
@@ -107,24 +111,23 @@
     <div class="closing__cta close--word">
       <div class="section-head--split">
         <div><h2 id="close-h">Cotiza tu pintura por WhatsApp</h2><p class="t-lead">Dinos el color, la medida y para qué superficie.</p></div>
-        <!-- el número de WhatsApp del cliente: https://wa.me/52[número]?text=... -->
-        <a class="btn btn--primary" href="https://wa.me/?text=Hola%2C%20quiero%20cotizar%20pintura">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+                <a class="btn btn--primary" href="https://wa.me/528343164722?text=Hola%2C%20quiero%20cotizar%20pintura">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">El Diez Mina</p>
+      <p class="close__word" aria-hidden="true">El 10 Mina</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <address class="footer__address">Calle 10 y Mina, Zona Centro</address>
+          <address class="footer__address">Calle 10 Mina 991, Zona Centro</address>
           <p><a class="link" href="https://www.openstreetmap.org/search?query=Calle%2010%20Mina%20Centro%20Ciudad%20Victoria">Ver en el mapa</a></p>
         </div>
         <div class="span-6 start-7 stack-4">
           <h3>Horario</h3>
-          <dl class="hours" data-tz="America/Monterrey" data-assumed><dt data-days="mon-fri">Lunes a viernes</dt><dd>8:30 a 18:30</dd><dt data-days="sat">Sábado</dt><dd>8:30 a 14:00</dd><dt data-days="sun">Domingo</dt><dd>Cerrado</dd></dl>
+          <dl class="hours" data-tz="America/Monterrey"><dt data-days="mon-fri">Lunes a viernes</dt><dd>8:30 a 17:30</dd><dt data-days="sat">Sábado</dt><dd>8:00 a 17:30</dd><dt data-days="sun">Domingo</dt><dd>Cerrado</dd></dl>
         </div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Pinturas El Diez Mina</span>
+        <span>&copy; 2026 Pinturas El 10 Mina &nbsp; <a href="tel:+528343164722">834 316 4722</a></span>
         <a class="credits" href="credits.html">Fotografías vía Wikimedia Commons</a>
       </div>
     </div>
@@ -132,7 +135,7 @@
 </footer>
 
 <nav class="actionbar" aria-label="Acciones rápidas">
-  <a class="btn btn--primary" href="https://wa.me/?text=Hola%2C%20quiero%20cotizar%20pintura">Cotizar por WhatsApp</a>
+  <a class="btn btn--primary" href="https://wa.me/528343164722?text=Hola%2C%20quiero%20cotizar%20pintura">Cotizar por WhatsApp</a>
 </nav>
 
 <script type="module" src="assets/system.js"></script>
