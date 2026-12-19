@@ -62,8 +62,47 @@
   #visit .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
   @media (max-width: 639px) { #visit .visit__cols { grid-template-columns: 1fr; } }
   @media (max-width: 639px) { .groups { grid-template-columns: 1fr; } }
-  .logo-img { width: 36px; height: auto; margin-right: 8px; }
-  .close__word { font-size: min(12vw, 170px); }
+  .logo-img { width: 52px; height: auto; margin-right: 8px; }
+
+  :root { --b-red: #d42a27; --b-yellow: #f5c32c; --b-orange: #ef9a2c; --b-green: #1f7a3e; --b-blue: #2f6fd6; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; background: var(--c); margin-right: 8px; vertical-align: 0.05em; }
+  /* hero: the shop's own logo on its wall colours */
+  .hero.brand-hero { background: var(--b-yellow); display: flex !important; flex-direction: column; justify-content: space-between; padding: 72px 0 0 !important; overflow: hidden; height: 100svh; min-height: 640px; }
+  .hero.brand-hero > .wrap.brand-hero__grid { flex: 1 1 auto; min-height: 0; display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 24px 48px; padding-block: 24px; }
+  .brand-hero h1 { font-size: clamp(36px, 4.6vw, 64px); line-height: 1.04; color: #141414; margin: 16px 0 16px; }
+  .brand-hero .hero__lead { color: #2a2418; font-size: 18px; max-width: 30em; margin-bottom: 28px; }
+  .pill { display: inline-flex; align-items: center; background: #fff; color: #141414; border-radius: 99px; padding: 8px 16px; font-weight: 500; font-size: 15px; margin: 0; }
+  .brand-hero .btn--secondary { background: #fff; color: #141414; border: 1px solid #141414; padding: 0 20px; min-height: 48px; display: inline-flex; align-items: center; text-decoration: none; }
+  .brand-hero__logo { position: relative; display: grid; place-items: center; min-height: 0; height: 100%; }
+  .brand-hero__logo .oval { position: absolute; inset: 6% 2%; background: var(--b-orange); border-radius: 50%; transform: rotate(-8deg); animation: oval-in .9s cubic-bezier(.2,.8,.2,1) both; }
+  .brand-hero__logo img { position: relative; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - 72px - 64px - 110px); object-fit: contain; border-radius: 40% / 46%; box-shadow: 0 0 0 10px #fff; animation: logo-in 1s cubic-bezier(.3,1.5,.5,1) .15s both, float 5s ease-in-out 1.2s infinite; }
+  @keyframes logo-in { from { opacity: 0; transform: scale(.7) rotate(-6deg); } to { opacity: 1; transform: none; } }
+  @keyframes oval-in { from { opacity: 0; transform: scale(.4) rotate(-30deg); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  .marquee { position: relative; flex: none; background: var(--b-red); color: #fff; overflow: hidden; }
+  .marquee__track { display: flex; align-items: center; gap: 28px; width: max-content; padding: 18px 0; font-size: 20px; font-weight: 500; white-space: nowrap; animation: slide 32s linear infinite; }
+  .marquee__track i { width: 14px; height: 14px; border-radius: 99px; background: var(--c); flex: none; }
+  .marquee:hover .marquee__track, .marquee.is-paused .marquee__track { animation-play-state: paused; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  .marquee__pause { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 99px; border: 0; background: #fff; color: var(--b-red); font-weight: 700; cursor: pointer; }
+  /* colour chips */
+  .swatches { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 16px; }
+  .swatches li { font-size: 15px; color: var(--muted); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .swatches li::before { content: ""; display: block; aspect-ratio: 3 / 4; background: var(--c); border-radius: 10px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+  .swatches li:hover { transform: translateY(-8px); }
+  /* close: the red band with the logo */
+  .close-band { background: var(--b-red); color: #fff; border-radius: 20px; padding: 48px; }
+  .close-band h2, .close-band .t-lead { color: #fff; }
+  .close-band .btn--primary { background: #fff; color: var(--b-red); }
+  .close__logo { margin-top: auto; display: flex; justify-content: flex-end; }
+  .close__logo img { width: min(380px, 60%); height: auto; border-radius: 40% / 46%; box-shadow: 0 0 0 8px #fff; animation: float 5s ease-in-out infinite; }
+  /* sections rise in once */
+  .rise { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); }
+  .rise.in { opacity: 1; transform: none; }
+  @media (max-width: 1023px) { .hero.brand-hero > .wrap.brand-hero__grid { grid-template-columns: 1fr; align-content: center; } .brand-hero__logo { order: -1; height: auto; } .brand-hero__logo img { max-height: 34svh; } .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 639px) { .close-band { padding: 28px; } .marquee__track { font-size: 17px; } }
+  @media (prefers-reduced-motion: reduce) { .brand-hero__logo img, .brand-hero__logo .oval, .marquee__track, .close__logo img { animation: none; } .rise { opacity: 1; transform: none; transition: none; } }
+
 </style>
 </head>
 <body>
@@ -92,18 +131,29 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
-    <picture class="hero__bg" data-phone-fill>
-      <source media="(max-width: 639px)" srcset="assets/img/photo-f124124846-780x975.webp" width="780" height="975">
-      <img src="assets/img/photo-f124124846.webp" srcset="assets/img/photo-f124124846-500.webp 500w, assets/img/photo-f124124846-960.webp 960w, assets/img/photo-f124124846.webp 1280w" sizes="100vw" width="1280" height="963" alt="Botes de pintura abiertos en verde, rojo, amarillo y azul, vistos desde arriba" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="stand-in">
-    </picture>
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
+  <section class="hero brand-hero" data-enter aria-labelledby="hero-h">
+    <div class="wrap brand-hero__grid">
+      <div class="brand-hero__text">
+        <p class="pill"><span class="dot" style="--c: var(--b-red)"></span>Tienda Pinturas Berel</p>
         <h1 id="hero-h">Pinturas en el Centro de Ciudad Victoria</h1>
         <p class="hero__lead">Pinturas Berel en Calle 10 y Mina. Igualamos tu color y cotizamos por WhatsApp.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="#contact">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#contact">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#pinturas">Ver pinturas</a>
+        </div>
       </div>
-    </div></div>
+      <div class="brand-hero__logo">
+        <span class="oval" aria-hidden="true"></span>
+        <img src="assets/img/logo-10mina-big.webp" width="810" height="637" alt="Logo de El 10 Mina: el conejo pintor recargado en el 10, con la palabra Mina en verde" fetchpriority="high" decoding="async" data-source="client" data-subject="logo">
+      </div>
+    </div>
+    <div class="marquee">
+      <div class="marquee__track" aria-hidden="true">
+        <span>Igualamos cualquier color</span><i style="--c: var(--b-yellow)"></i><span>Pinturas Berel</span><i style="--c: var(--b-blue)"></i><span>Vinílica, esmaltes e impermeabilizantes</span><i style="--c: var(--b-green)"></i><span>Estacionamiento para clientes</span><i style="--c: var(--b-yellow)"></i><span>Servicio a domicilio</span><i style="--c: var(--b-blue)"></i>
+        <span>Igualamos cualquier color</span><i style="--c: var(--b-yellow)"></i><span>Pinturas Berel</span><i style="--c: var(--b-blue)"></i><span>Vinílica, esmaltes e impermeabilizantes</span><i style="--c: var(--b-green)"></i><span>Estacionamiento para clientes</span><i style="--c: var(--b-yellow)"></i><span>Servicio a domicilio</span><i style="--c: var(--b-blue)"></i>
+      </div>
+      <button class="marquee__pause" type="button" aria-pressed="false" aria-label="Pausar animación">II</button>
+    </div>
   </section>
 
   <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
@@ -140,7 +190,7 @@
         </div>
         <div class="groups">
           <div>
-            <p class="t-label">Muros y fachadas</p>
+            <p class="t-label"><span class="dot" style="--c: var(--b-blue)"></span>Muros y fachadas</p>
             <ul class="rows">
               <li><span class="rows__name">Vinílica interior</span><span class="rows__value">1 L a 19 L</span></li>
               <li><span class="rows__name">Vinílica exterior</span><span class="rows__value">4 L y 19 L</span></li>
@@ -149,7 +199,7 @@
             </ul>
           </div>
           <div>
-            <p class="t-label">Madera y metal</p>
+            <p class="t-label"><span class="dot" style="--c: var(--b-green)"></span>Madera y metal</p>
             <ul class="rows">
               <li><span class="rows__name">Esmalte</span><span class="rows__value">1 L y 4 L</span></li>
               <li><span class="rows__name">Barniz</span><span class="rows__value">1 L y 4 L</span></li>
@@ -171,6 +221,9 @@
     <div class="wrap">
       <p class="t-label">Igualación de color</p>
       <p class="mo-wh__text">Trae un pedazo de tu pared, una foto o el código de otra marca. Lo igualamos en la tienda y te llevas <strong>tu color exacto</strong>, del litro a la cubeta.</p>
+      <ul class="swatches" aria-label="Algunos colores">
+        <li style="--c:#d63a2a">Rojo</li><li style="--c:#f2c230">Amarillo</li><li style="--c:#f0a030">Naranja</li><li style="--c:#1f7a3e">Verde</li><li style="--c:#2f7de0">Azul</li><li style="--c:#e8dcc4">Arena</li><li style="--c:#8a6a4f">Nogal</li><li style="--c:#3a3a3a">Grafito</li>
+      </ul>
     </div>
   </section>
 
@@ -192,12 +245,12 @@
 
 <footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
   <div class="wrap">
-    <div class="closing__cta close--word">
+    <div class="closing__cta close--word close-band">
       <div class="section-head--split">
         <div><h2 id="close-h">Cotiza tu pintura por WhatsApp</h2><p class="t-lead">Dinos el color, la medida y para qué superficie.</p></div>
                 <a class="btn btn--primary" href="https://wa.me/528343164722?text=Hola%2C%20quiero%20cotizar%20pintura">Cotizar por WhatsApp<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">El 10 Mina</p>
+      <div class="close__logo"><img src="assets/img/logo-10mina-big.webp" width="810" height="637" alt="" loading="lazy" data-source="client" data-subject="logo"></div>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -225,5 +278,16 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+{
+  const m=document.querySelector('.marquee'),b=m&&m.querySelector('.marquee__pause');
+  if(b)b.addEventListener('click',()=>{const p=m.classList.toggle('is-paused');b.setAttribute('aria-pressed',p);b.textContent=p?'▶':'II';b.setAttribute('aria-label',p?'Reanudar animación':'Pausar animación')});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+    const els=document.querySelectorAll('main > section:not(.hero) .section-head, main > section:not(.hero) .section-head--split, .groups > div, .ts > a, .wall > a, .visit, #visit .pl-photo, .swatches li');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+    els.forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+  }
+}
+</script>
 </body>
 </html>
